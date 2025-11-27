@@ -1,0 +1,237 @@
+/* Base styles */
+body {
+    font-family: "Roboto", sans-serif;
+    font-size: 14px;
+    margin: 0;
+    padding: 0;
+    background-color:#1d1e18;
+    color:#1d1e18;
+}
+
+.press-start-2p-regular {
+  font-family: "Press Start 2P", system-ui;
+  font-weight: 400;
+  font-style: normal;
+}
+
+
+.roboto-body {
+  font-family: "Roboto", sans-serif;
+  font-optical-sizing: auto;
+  font-weight:normal;
+  font-style: normal;
+  font-variation-settings:
+    "wdth" 100;
+}
+
+.container {
+    width: 90%;
+    margin: 0 auto;
+    padding: 15px;
+    border:3px solid #1d1e18;
+    border-radius: 12px;
+    background-color: #f3ebe0;
+    overflow: hidden;
+    
+}
+
+/* Header styles */
+header {
+    background-color:#1d1e18;
+    color:#f3ebe0;
+    padding: 20px;
+    text-align: center;
+    height: 300px;
+    font-size: 50px;
+    font-family: "Press Start 2P", system-ui;
+    position: relative;
+}
+
+.title-wrap {
+    display: inline-block;        /* shrink to fit the text */
+    position: relative;           /* allows absolute child positioning */
+}
+
+.tagline {
+    position: absolute;
+    top: 55%;                     /* adjust vertically under TECH */
+    left: 36%;                   /* place to the right of TECH */
+    transform: translateX(-10%);  /* fine-tune horizontal offset */
+    font-size: 25px;
+    white-space: nowrap;
+}
+
+
+/* Column styles */
+.column {
+    float: left;
+    width: 30%;
+    margin: 1.66%;
+} 
+
+/* Clearfix */
+.clearfix::after {
+    content: "";
+    display: block;
+    clear: both;
+}
+
+/* Media Queries */
+@media (max-width: 768px) {
+    .column {
+        width: 100%;
+        float: none;
+        margin: 0 0 20px 0;
+    }
+}
+
+/* Grid styles */
+.row {
+    overflow: hidden;
+}
+
+/* Post styles */
+.post img {
+    float:left; 
+    max-width: 25%; 
+    display:block;
+    border-radius: 12px;
+    margin: 0px 0px 0px 10px;  /* spacing around the image */
+}
+
+/* cards */
+.card {
+    position: relative;
+    height: 150px; /* adjust as needed */
+    background-size: cover;
+    background-position: center;
+    border-radius: 12px;
+    overflow: hidden;
+    color: white;
+    filter: grayscale(100%);
+    color:#f3ebe0;
+}
+
+/* hover */
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+}
+
+.card:hover img {
+    transform: scale(1.1);
+}
+
+
+/* Dark overlay so text shows clearly */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #1d1e187a;
+    z-index: 1;
+}
+
+.card-content {
+    position: relative;
+    z-index: 2; /* above overlay */
+    padding: 15px;
+}
+
+/* individual images */
+.card:nth-child(1) {
+    background-image: url("images/gilles-lambert-pb_lF8VWaPU-unsplash.jpg");
+    box-shadow: 5px 10px 18px #1d1e18;
+}
+
+.card:nth-child(2) {
+    background-image: url("images/joshua-hoehne--0kvSxx9qhU-unsplash.jpg");
+    box-shadow: 5px 10px 18px #1d1e18;
+}
+
+.card:nth-child(3) {
+    background-image: url("images/taylor-vick-M5tzZtFCOfs-unsplash.jpg");
+    box-shadow: 5px 10px 18px #1d1e18;
+}
+
+.card h2 {
+    font-family: "Press Start 2P", system-ui;
+    font-size: 18px;
+    color:#f3ebe0;
+}
+
+/* nav bar */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  background: #1d1e18;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  color:#f3ebe0;
+}
+
+.brand {
+  font-size: 18px;
+  font-weight: bold;
+  color: #f3ebe0;
+  font-family: "Press Start 2P", system-ui;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-weight: bold;
+}
+
+.nav-links li a {
+  color: #f3ebe0;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  transition: color 0.3s ease;
+}
+
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: #333;
+  margin: 2px;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .hamburger {
+    display: flex;
+  }
+
+  .nav-links {
+    display: none;
+    width: 100%;
+    position: absolute;
+    top: 70px;
+    left: 0;
+    background: #ffffff;
+    padding: 1rem;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  }
+
+  .nav-links.active {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .nav-links li {
+    margin: 0.5rem 0;
+  }
+}
